@@ -1,0 +1,16 @@
+alias: "ERP: Aviso na Alexa via Webhook"
+description: "Recebe notificações do ERP e fala na Alexa"
+trigger:
+  - platform: webhook
+    webhook_id: "aviso_erp_alexa"
+    allowed_methods:
+      - POST
+    local_only: false
+action:
+  - action: notify.alexa_media
+    data:
+      target:
+        - media_player.echo_pop_de_mateus
+      message: "{{ trigger.json.mensagem }}"
+      data:
+        type: announce
